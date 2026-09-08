@@ -1,0 +1,96 @@
+{
+  "key_version": 1,
+  "note": "Golden vectors for the message key derivation in capture/host/CONTRACT.md. Produced by Python (the crude capture producer language) and verified by Go in internal/ingest. Any producer must reproduce these exactly.",
+  "vectors": [
+    {
+      "name": "ascii",
+      "session_id": "bmiss:room_88214:2026-09-09",
+      "handle": "kai_wr",
+      "text": "i've been here every sunday since march, don't stop",
+      "row_kind": "message",
+      "msg_key": "0ead4b52b3e8c6a9",
+      "dedupe_key_hex": "0ead4b52b3e8c6a921df72b57fcf38d6"
+    },
+    {
+      "name": "empty text join",
+      "session_id": "bmiss:room_88214:2026-09-09",
+      "handle": "tobi_09",
+      "text": "",
+      "row_kind": "join",
+      "msg_key": "7888e183a74c07c3",
+      "dedupe_key_hex": "7888e183a74c07c35391152f4dc2599e"
+    },
+    {
+      "name": "emoji",
+      "session_id": "bmiss:room_88214:2026-09-09",
+      "handle": "mira.hh",
+      "text": "that was perfect ❤️",
+      "row_kind": "message",
+      "msg_key": "6c585a9a06a542c9",
+      "dedupe_key_hex": "6c585a9a06a542c94dba8d491ed56526"
+    },
+    {
+      "name": "cjk",
+      "session_id": "bmiss:room_88214:2026-09-09",
+      "handle": "小雨",
+      "text": "今天还好吗",
+      "row_kind": "message",
+      "msg_key": "5dd6cf1e1ac64ff4",
+      "dedupe_key_hex": "5dd6cf1e1ac64ff40da85741bb508efe"
+    },
+    {
+      "name": "fullwidth handle",
+      "session_id": "bmiss:room_88214:2026-09-09",
+      "handle": "ｋａｉ",
+      "text": "hello",
+      "row_kind": "message",
+      "msg_key": "87ebabece0245fc7",
+      "dedupe_key_hex": "87ebabece0245fc7e5ea5272b84f0046"
+    },
+    {
+      "name": "zwj in text",
+      "session_id": "bmiss:room_88214:2026-09-09",
+      "handle": "kai",
+      "text": "family 👨‍👩‍👦",
+      "row_kind": "message",
+      "msg_key": "2147cdf6805345de",
+      "dedupe_key_hex": "2147cdf6805345defe8a4c32fd8c2b49"
+    },
+    {
+      "name": "separator in handle",
+      "session_id": "bmiss:room_88214:2026-09-09",
+      "handle": "kai\u001fhello",
+      "text": "",
+      "row_kind": "message",
+      "msg_key": "a79999f771800a56",
+      "dedupe_key_hex": "a79999f771800a566083d6caab9e9f4e"
+    },
+    {
+      "name": "rtl text",
+      "session_id": "bmiss:room_88214:2026-09-09",
+      "handle": "noor",
+      "text": "مرحبا",
+      "row_kind": "message",
+      "msg_key": "067fb68e1ec81133",
+      "dedupe_key_hex": "067fb68e1ec81133fa5947089bf4571b"
+    },
+    {
+      "name": "newline in text",
+      "session_id": "bmiss:room_88214:2026-09-09",
+      "handle": "kai",
+      "text": "line one\nline two",
+      "row_kind": "message",
+      "msg_key": "dbff919ca18a1726",
+      "dedupe_key_hex": "dbff919ca18a17263edbc296e1124b72"
+    },
+    {
+      "name": "other session",
+      "session_id": "bmiss:room_88214:2026-09-10",
+      "handle": "kai_wr",
+      "text": "i've been here every sunday since march, don't stop",
+      "row_kind": "message",
+      "msg_key": "da093e2f0a96316a",
+      "dedupe_key_hex": "da093e2f0a96316adb3a2bfc876ec06c"
+    }
+  ]
+}
