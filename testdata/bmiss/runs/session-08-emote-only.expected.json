@@ -1,0 +1,21 @@
+{
+  "description": "Emote-only noise alongside short-but-real warmth.",
+  "status": "ok",
+  "inserted": 7,
+  "rejected": 0,
+  "notes": "All of these are stored; the prefilter decides which are quotable. The over-dropping guard is the point: 'ily' and '❤️ u' are three and three characters and are exactly the drizzle this product exists to rescue. Length must never be a drop reason. An empty text with a non-empty inline is a legitimate emote-only message and drops as noise, not as a parse failure.",
+  "prefilter_expectation": {
+    "drop_emote_only": [
+      "kai_wr:''",
+      "mira.hh:''",
+      "tobi_09",
+      "sunnn"
+    ],
+    "keep": [
+      "dee_",
+      "quietone",
+      "kai_wr:ily"
+    ]
+  },
+  "parsed_rows": 7
+}

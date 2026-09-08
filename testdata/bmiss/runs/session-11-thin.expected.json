@@ -1,0 +1,10 @@
+{
+  "description": "A quiet stream: four messages, three handles.",
+  "status": "ok",
+  "inserted": 4,
+  "rejected": 0,
+  "generates_recap": false,
+  "expected_error": "ErrTooThin",
+  "notes": "Below MinCandidates (60) and at the MIN_DISTINCT_HANDLES floor (3). No recap is generated and NO LLM CALL IS MADE. A three-quote recap from a quiet night is sadder than no recap, and PROJECT.md flags exactly this as a product risk. Declining is the correct behaviour, not a failure.",
+  "parsed_rows": 4
+}

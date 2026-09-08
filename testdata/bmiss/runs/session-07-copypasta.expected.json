@@ -1,0 +1,15 @@
+{
+  "description": "A 30-handle hype wave plus near-duplicate variants and one real message.",
+  "status": "ok",
+  "inserted": 35,
+  "duplicates": 1,
+  "rejected": 0,
+  "notes": "Thirty identical lines from thirty different handles are thirty distinct rows: the store must insert all of them, because they are thirty real people. Only kai_wr's exact repeat collapses. Prefilter then reduces the wave to one quoted line carrying echo_count — forty identical hype emotes are not forty compliments. dee_'s message is the one that should survive to the wall.",
+  "prefilter_expectation": {
+    "survives_to_wall": [
+      "dee_"
+    ],
+    "collapsed_to_one_with_echo_count": "LETS GOOOOO and its near variants"
+  },
+  "parsed_rows": 36
+}

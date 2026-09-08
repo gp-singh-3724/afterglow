@@ -276,3 +276,22 @@ derivation.
 
 A systematic capture regression must not quietly half-fill the database. Nothing
 is ever guessed, defaulted, or repaired.
+
+### The torn final line
+
+One case is deliberately exempt from the ratio. A capture that is killed
+mid-write leaves a **half-written last line**, and that is the *expected* shape
+of a crash rather than evidence that extraction is broken. The reader therefore
+classifies an unparseable **final** line as `truncated_tail`, records it, and
+excludes it from the abort ratio — everything written before it commits
+normally.
+
+The same malformed line anywhere other than the end is `invalid_json` and counts
+like any other reject. Position is what distinguishes "the process died" from
+"the extractor is emitting garbage", and the two deserve opposite responses:
+the first must keep the data, the second must refuse it.
+
+This matters because a crashed run is exactly the data we most want. A stream
+that was captured for two hours and then lost the emulator is two hours of
+messages that cannot be recovered any other way, and rejecting the file over its
+last 40 bytes would throw all of it away.

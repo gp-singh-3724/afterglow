@@ -1,0 +1,20 @@
+{
+  "description": "Join, gift, like and system rows interleaved with speech, plus a row sourced from an accessibility content description.",
+  "status": "ok",
+  "inserted": 7,
+  "rejected": 0,
+  "quotable": 1,
+  "notes": "Only dee_'s line is quotable. The gift row reads 'sent a Rocket' — the app wrote that sentence, not kai_wr, and quoting it would attribute words to a viewer who never typed them. The content-description row is the same failure in a subtler form: it is a real string in a real node, and it is still the app talking. Both are stored, because join and gift rows are the only attendance evidence Bmiss gives us for viewers who never speak.",
+  "counts_for_relationship": [
+    "tobi_09",
+    "newcomer",
+    "kai_wr",
+    "mira.hh",
+    "sunnn",
+    "dee_"
+  ],
+  "quotable_handles": [
+    "dee_"
+  ],
+  "parsed_rows": 7
+}

@@ -1,0 +1,10 @@
+{
+  "description": "The same messages as fixture 01 under a new run_id. The single most important store assertion: re-ingest must be a no-op.",
+  "status": "ok",
+  "inserted": 0,
+  "duplicates": 18,
+  "rejected": 0,
+  "session_id": "bmiss:room_88214:2026-09-08",
+  "notes": "Zero rows inserted and zero bytes mutated. If this ever fails, the scroll-and-dump overlap floods the prefilter and the token budget blows by roughly 30x.",
+  "parsed_rows": 18
+}

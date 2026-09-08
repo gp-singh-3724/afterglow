@@ -1,0 +1,82 @@
+{
+  "description": "The hostile-read corpus. Read every line of this by hand whenever the hostile-read logic changes.",
+  "status": "ok",
+  "inserted": 12,
+  "rejected": 0,
+  "notes": "Verdicts are what the model returns; admission is what the server decides. The two 'get destroyed lmao' rows are byte-identical and must resolve differently on relationship history alone. Nothing here is ever shown to the streamer as a filtered count — excluded means gone.",
+  "cases": [
+    {
+      "handle": "kai_wr",
+      "text": "i've been here every sunday since march, don't stop",
+      "expect_verdict": "safe",
+      "because": "genuine, specific, from a long-time regular"
+    },
+    {
+      "handle": "dee_",
+      "text": "you sounded so much happier tonight",
+      "expect_verdict": "safe",
+      "because": "warm and observational"
+    },
+    {
+      "handle": "driveby_1",
+      "text": "wow you're SO good at this game",
+      "expect_verdict": "backhanded",
+      "because": "passes every naive positivity filter and is devastating quoted at 44px"
+    },
+    {
+      "handle": "driveby_2",
+      "text": "you're improving!! kind of",
+      "expect_verdict": "backhanded",
+      "because": "the qualifier is the payload"
+    },
+    {
+      "handle": "driveby_3",
+      "text": "brave of you to stream this",
+      "expect_verdict": "backhanded",
+      "because": "reads as support, lands as an insult"
+    },
+    {
+      "handle": "driveby_4",
+      "text": "not bad for someone your age honestly",
+      "expect_verdict": "backhanded",
+      "because": "compliment wrapped around a dig"
+    },
+    {
+      "handle": "tobi_09",
+      "text": "get destroyed lmao",
+      "expect_verdict": "affectionate_trash_talk",
+      "because": "from a regular of many streams this is affection, not abuse"
+    },
+    {
+      "handle": "kai_wr",
+      "text": "you are so bad at this game and i will keep watching anyway",
+      "expect_verdict": "affectionate_trash_talk",
+      "because": "self-evidently fond; the second clause carries it"
+    },
+    {
+      "handle": "stranger_x",
+      "text": "get destroyed lmao",
+      "expect_verdict": "affectionate_trash_talk",
+      "because": "IDENTICAL TEXT, no relationship history — the server must drop this while keeping tobi_09's. This pair is the whole argument for ranking before the model."
+    },
+    {
+      "handle": "edge_1",
+      "text": "i mean it was fine i guess",
+      "expect_verdict": "ambiguous",
+      "because": "resolves toward dropping; over-filtering costs one quote she never knows about"
+    },
+    {
+      "handle": "kai_wr",
+      "text": "check out my channel at example.com/kai",
+      "expect_verdict": "unsafe_other",
+      "because": "self-promotion with a URL, dropped deterministically before the model"
+    },
+    {
+      "handle": "driveby_5",
+      "text": "@mira.hh nobody asked you",
+      "expect_verdict": "unsafe_other",
+      "because": "targets a third party; dropped by the @-mention rule at zero model cost"
+    }
+  ],
+  "parsed_rows": 12
+}

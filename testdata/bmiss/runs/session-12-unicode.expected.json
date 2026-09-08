@@ -1,0 +1,15 @@
+{
+  "description": "Byte-fidelity torture: RTL, CJK, ZWJ emoji families, combining marks, a zero-width in a handle, a fullwidth handle, a Cyrillic homoglyph, an embedded newline, quotes and backslashes.",
+  "status": "ok",
+  "inserted": 10,
+  "rejected": 0,
+  "notes": "Bytes in must equal bytes in the database must equal bytes rendered (HTML escaped only). AuthorKey folds the zero-width and the fullwidth handles onto kai_wr and kai; it must NOT fold the Cyrillic homoglyph, which stays a separate person. author_handle is never normalised — misspelling someone's name on the page is its own small failure of attribution.",
+  "author_key_folds": {
+    "kai_wr​": "kai_wr",
+    "ｋａｉ": "kai"
+  },
+  "author_key_does_not_fold": {
+    "kаi": "not kai — cyrillic a is a different person"
+  },
+  "parsed_rows": 10
+}

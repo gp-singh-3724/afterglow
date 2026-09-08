@@ -1,0 +1,20 @@
+{
+  "description": "Every reject reason in the contract, in one file.",
+  "status": "failed",
+  "parsed_rows": 0,
+  "inserted": 0,
+  "duplicates": 0,
+  "rejected": 8,
+  "reject_reasons": [
+    "invalid_json",
+    "unknown_type",
+    "unknown_version",
+    "missing_handle",
+    "msg_key_mismatch",
+    "msg_key_malformed",
+    "bad_timestamp",
+    "oversize_line"
+  ],
+  "aborts": true,
+  "notes": "Eight rejects against three good rows is far above the 1% threshold, so the whole file rolls back and NOTHING is inserted — including the three valid rows. A systematic capture regression must not quietly half-fill the database. Note the rejects are not at the end of the file, which is what distinguishes this from the torn final line in fixture 05."
+}

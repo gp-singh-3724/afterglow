@@ -1,0 +1,13 @@
+{
+  "description": "A clean single-pass capture of a small stream. The control case.",
+  "status": "ok",
+  "inserted": 18,
+  "duplicates": 0,
+  "rejected": 0,
+  "distinct_handles": 6,
+  "quotable": 18,
+  "session_id": "bmiss:room_88214:2026-09-08",
+  "timing_quality": "approximate",
+  "notes": "Every app_ts is null, so sent_at_exact is false throughout and the session is approximate. Peak moment and the turn must not render.",
+  "parsed_rows": 18
+}

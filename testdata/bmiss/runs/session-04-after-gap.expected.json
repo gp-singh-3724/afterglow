@@ -1,0 +1,11 @@
+{
+  "description": "The next night. Three lines are byte-identical to fixture 01.",
+  "status": "ok",
+  "inserted": 4,
+  "duplicates": 0,
+  "rejected": 0,
+  "session_id": "bmiss:room_88214:2026-09-09",
+  "opens_new_session": true,
+  "notes": "The key is session-scoped, so identical text from the same handle on a different night is a different message and must all insert. Getting this wrong would silently delete a returning viewer's words.",
+  "parsed_rows": 4
+}

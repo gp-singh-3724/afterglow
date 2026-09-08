@@ -1,0 +1,13 @@
+{
+  "description": "A crashed capture: no run_end record, and a half-written final line.",
+  "status": "partial",
+  "parsed_rows": 8,
+  "inserted": 8,
+  "duplicates": 0,
+  "rejected": 1,
+  "reject_reasons": [
+    "invalid_json"
+  ],
+  "session_stays_open": true,
+  "notes": "One reject out of ten lines is 10%, above the 1% abort threshold by count but this file is deliberately small. The rule is evaluated on rows, and a single trailing torn write is the expected shape of a crash, so the reader must special-case a malformed FINAL line as truncation rather than corruption. Everything before it commits. The session stays open for the idle sweeper to close."
+}

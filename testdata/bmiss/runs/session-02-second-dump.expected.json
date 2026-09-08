@@ -1,0 +1,12 @@
+{
+  "description": "A second capture run over the same stream, overlapping the first by six messages. Exercises cross-run dedupe and session stitching.",
+  "status": "ok",
+  "inserted": 6,
+  "duplicates": 6,
+  "rejected": 0,
+  "session_id": "bmiss:room_88214:2026-09-08",
+  "stitches_onto": "session-01-baseline",
+  "capture_ordinal": 2,
+  "notes": "Same session_id as fixture 01 and within the 45m gap, so it must attach to the existing session rather than open a new one. The six overlapping rows must insert zero new messages.",
+  "parsed_rows": 12
+}
