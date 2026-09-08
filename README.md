@@ -9,6 +9,13 @@ two years outranks fifty strangers saying "nice play". Every word is real,
 attributed, and passed through untouched. Nothing is generated, nothing is
 posted into chat, nothing appears on stream.
 
+Built first as a gift for one person who streams only on Bmiss — a mobile-only
+app with no public API. Twitch and YouTube are kept in scope for where it could
+go afterwards.
+
+Start here: **[POC.md](POC.md)** — the weekend proof of concept, which needs no
+capture code at all.
+
 Full description and feature list: [PROJECT.md](PROJECT.md).
 Working rules and architecture: [CLAUDE.md](CLAUDE.md).
 What to build next: [TASKS.md](TASKS.md).
@@ -34,4 +41,10 @@ go test ./...   # runs entirely against recorded fixtures in testdata/ — no ne
 
 ## Status
 
-Pre-MVP. Nothing ingests yet. Start at task 1 in [TASKS.md](TASKS.md).
+Pre-POC. No code beyond the entrypoint. The next move is not in this repo — it
+is hand-collecting ~400 real comments from three of her streams (task 1) and
+building a throwaway script that turns them into one page. See [POC.md](POC.md).
+
+Outreach to the Bmiss team is drafted in
+[outreach/bmiss-proposal.md](outreach/bmiss-proposal.md) — send it only once the
+POC recap exists to attach.
