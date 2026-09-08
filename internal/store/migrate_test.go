@@ -45,12 +45,16 @@ func TestMigrateIsIdempotent(t *testing.T) {
 		t.Fatalf("second migrate must be a no-op, got: %v", err)
 	}
 
+	embedded, err := loadMigrations()
+	if err != nil {
+		t.Fatalf("loading migrations: %v", err)
+	}
 	var applied int
 	if err := db.pool.QueryRow(ctx, `SELECT count(*) FROM schema_migrations`).Scan(&applied); err != nil {
 		t.Fatalf("counting migrations: %v", err)
 	}
-	if applied != 1 {
-		t.Errorf("%d migrations recorded after running twice, want 1", applied)
+	if applied != len(embedded) {
+		t.Errorf("%d migrations recorded after running twice, want %d", applied, len(embedded))
 	}
 }
 

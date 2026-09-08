@@ -1,0 +1,275 @@
+{
+  "corpus": {
+    "streams": 50,
+    "first_stream_date": "2025-09-28",
+    "last_stream_date": "2026-09-06",
+    "stream_interval_days": 7,
+    "return_gap_sessions": 4,
+    "opted_out": [
+      "ghost"
+    ]
+  },
+  "field_meanings": {
+    "sessions_seen": "captured sessions this handle was present in, counting the target session when they spoke in it",
+    "first_stream": "ordinal of their earliest attendance STRICTLY BEFORE the target, 0 if none",
+    "last_stream": "ordinal of their latest attendance STRICTLY BEFORE the target, 0 if none — a gap measured from the target itself would always be zero",
+    "streak": "consecutive attended sessions ending at their most recent attendance",
+    "longest_gap_sessions": "most consecutive sessions ever missed between two attendances",
+    "gap_sessions": "consecutive sessions missed immediately before the target",
+    "gap_days": "calendar days from last_stream to the target",
+    "sessions_since_first": "every captured session from first_stream through the target inclusive — the denominator of the loyalty rate",
+    "tenure_days": "calendar days from first_stream to the target",
+    "returned_after_gap": "present at the target after missing at least return_gap_sessions",
+    "first_time_speaker": "present at the target with no earlier attendance at all"
+  },
+  "targets": [
+    {
+      "target_session": 45,
+      "prior_sessions": 44,
+      "target_date": "2026-08-02",
+      "handles": {
+        "kai": {
+          "sessions_seen": 42,
+          "first_stream": 1,
+          "last_stream": 44,
+          "sessions_since_first": 45,
+          "tenure_days": 308,
+          "streak": 4,
+          "longest_gap_sessions": 1,
+          "gap_sessions": 0,
+          "gap_days": 7,
+          "returned_after_gap": false,
+          "first_time_speaker": false
+        },
+        "mira": {
+          "sessions_seen": 13,
+          "first_stream": 1,
+          "last_stream": 12,
+          "sessions_since_first": 45,
+          "tenure_days": 308,
+          "streak": 1,
+          "longest_gap_sessions": 32,
+          "gap_sessions": 32,
+          "gap_days": 231,
+          "returned_after_gap": true,
+          "first_time_speaker": false
+        },
+        "steady": {
+          "sessions_seen": 18,
+          "first_stream": 1,
+          "last_stream": 41,
+          "sessions_since_first": 45,
+          "tenure_days": 308,
+          "streak": 1,
+          "longest_gap_sessions": 3,
+          "gap_sessions": 3,
+          "gap_days": 28,
+          "returned_after_gap": false,
+          "first_time_speaker": false
+        },
+        "dev_null": {
+          "sessions_seen": 45,
+          "first_stream": 1,
+          "last_stream": 44,
+          "sessions_since_first": 45,
+          "tenure_days": 308,
+          "streak": 45,
+          "longest_gap_sessions": 0,
+          "gap_sessions": 0,
+          "gap_days": 7,
+          "returned_after_gap": false,
+          "first_time_speaker": false
+        },
+        "ghost": {
+          "sessions_seen": 25,
+          "first_stream": 21,
+          "last_stream": 44,
+          "sessions_since_first": 25,
+          "tenure_days": 168,
+          "streak": 25,
+          "longest_gap_sessions": 0,
+          "gap_sessions": 0,
+          "gap_days": 7,
+          "returned_after_gap": false,
+          "first_time_speaker": false
+        },
+        "newvoice": {
+          "sessions_seen": 0,
+          "first_stream": 0,
+          "last_stream": 0,
+          "sessions_since_first": 0,
+          "tenure_days": 0,
+          "streak": 0,
+          "longest_gap_sessions": 0,
+          "gap_sessions": 0,
+          "gap_days": 0,
+          "returned_after_gap": false,
+          "first_time_speaker": false
+        },
+        "oncer_001": {
+          "sessions_seen": 1,
+          "first_stream": 1,
+          "last_stream": 1,
+          "sessions_since_first": 45,
+          "tenure_days": 308,
+          "streak": 1,
+          "longest_gap_sessions": 0,
+          "gap_sessions": 43,
+          "gap_days": 308,
+          "returned_after_gap": false,
+          "first_time_speaker": false
+        },
+        "oncer_295": {
+          "sessions_seen": 0,
+          "first_stream": 0,
+          "last_stream": 0,
+          "sessions_since_first": 0,
+          "tenure_days": 0,
+          "streak": 0,
+          "longest_gap_sessions": 0,
+          "gap_sessions": 0,
+          "gap_days": 0,
+          "returned_after_gap": false,
+          "first_time_speaker": false
+        },
+        "oncer_300": {
+          "sessions_seen": 0,
+          "first_stream": 0,
+          "last_stream": 0,
+          "sessions_since_first": 0,
+          "tenure_days": 0,
+          "streak": 0,
+          "longest_gap_sessions": 0,
+          "gap_sessions": 0,
+          "gap_days": 0,
+          "returned_after_gap": false,
+          "first_time_speaker": false
+        }
+      }
+    },
+    {
+      "target_session": 50,
+      "prior_sessions": 49,
+      "target_date": "2026-09-06",
+      "handles": {
+        "kai": {
+          "sessions_seen": 47,
+          "first_stream": 1,
+          "last_stream": 49,
+          "sessions_since_first": 50,
+          "tenure_days": 343,
+          "streak": 9,
+          "longest_gap_sessions": 1,
+          "gap_sessions": 0,
+          "gap_days": 7,
+          "returned_after_gap": false,
+          "first_time_speaker": false
+        },
+        "mira": {
+          "sessions_seen": 15,
+          "first_stream": 1,
+          "last_stream": 47,
+          "sessions_since_first": 50,
+          "tenure_days": 343,
+          "streak": 3,
+          "longest_gap_sessions": 32,
+          "gap_sessions": 2,
+          "gap_days": 21,
+          "returned_after_gap": false,
+          "first_time_speaker": false
+        },
+        "steady": {
+          "sessions_seen": 20,
+          "first_stream": 1,
+          "last_stream": 46,
+          "sessions_since_first": 50,
+          "tenure_days": 343,
+          "streak": 1,
+          "longest_gap_sessions": 3,
+          "gap_sessions": 3,
+          "gap_days": 28,
+          "returned_after_gap": false,
+          "first_time_speaker": false
+        },
+        "dev_null": {
+          "sessions_seen": 50,
+          "first_stream": 1,
+          "last_stream": 49,
+          "sessions_since_first": 50,
+          "tenure_days": 343,
+          "streak": 50,
+          "longest_gap_sessions": 0,
+          "gap_sessions": 0,
+          "gap_days": 7,
+          "returned_after_gap": false,
+          "first_time_speaker": false
+        },
+        "ghost": {
+          "sessions_seen": 30,
+          "first_stream": 21,
+          "last_stream": 49,
+          "sessions_since_first": 30,
+          "tenure_days": 203,
+          "streak": 30,
+          "longest_gap_sessions": 0,
+          "gap_sessions": 0,
+          "gap_days": 7,
+          "returned_after_gap": false,
+          "first_time_speaker": false
+        },
+        "newvoice": {
+          "sessions_seen": 1,
+          "first_stream": 0,
+          "last_stream": 0,
+          "sessions_since_first": 1,
+          "tenure_days": 0,
+          "streak": 1,
+          "longest_gap_sessions": 0,
+          "gap_sessions": 0,
+          "gap_days": 0,
+          "returned_after_gap": false,
+          "first_time_speaker": true
+        },
+        "oncer_001": {
+          "sessions_seen": 1,
+          "first_stream": 1,
+          "last_stream": 1,
+          "sessions_since_first": 50,
+          "tenure_days": 343,
+          "streak": 1,
+          "longest_gap_sessions": 0,
+          "gap_sessions": 48,
+          "gap_days": 343,
+          "returned_after_gap": false,
+          "first_time_speaker": false
+        },
+        "oncer_295": {
+          "sessions_seen": 1,
+          "first_stream": 0,
+          "last_stream": 0,
+          "sessions_since_first": 1,
+          "tenure_days": 0,
+          "streak": 1,
+          "longest_gap_sessions": 0,
+          "gap_sessions": 0,
+          "gap_days": 0,
+          "returned_after_gap": false,
+          "first_time_speaker": true
+        },
+        "oncer_300": {
+          "sessions_seen": 1,
+          "first_stream": 0,
+          "last_stream": 0,
+          "sessions_since_first": 1,
+          "tenure_days": 0,
+          "streak": 1,
+          "longest_gap_sessions": 0,
+          "gap_sessions": 0,
+          "gap_days": 0,
+          "returned_after_gap": false,
+          "first_time_speaker": true
+        }
+      }
+    }
+  ]
+}

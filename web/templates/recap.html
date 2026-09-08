@@ -1,0 +1,135 @@
+{{- /*
+The recap page.
+
+Every section is wrapped in {{with}} over a nil-able field of RecapView. That is
+the whole degradation mechanism: a channel too thin to have earned a section, and
+a section emptied by a yank at render time, both arrive here as nil and are
+omitted heading-and-all. There is no empty state anywhere in this file, and there
+must never be one -- an empty state would announce the removal it is hiding.
+
+Quote text is written with no whitespace between the tag and the value. The text
+is byte-for-byte what a viewer typed and the data-quote-id attribute exists so a
+test can prove that; a newline for readability would break the proof.
+*/ -}}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}}</title>
+{{- if not .Indexable}}
+<meta name="robots" content="noindex">
+{{- end}}
+<meta property="og:title" content="{{.OGTitle}}">
+<meta property="og:description" content="{{.OGDescription}}">
+<meta property="og:type" content="website">
+<style>{{stylesheet}}</style>
+</head>
+<body>
+<main class="page">
+
+<header class="masthead">
+<p class="wordmark">Afterglow</p>
+<h1 class="channel">{{.Channel}}</h1>
+<p class="date">{{.DateLabel}}</p>
+</header>
+
+{{- with .MessageOfTheNight}}
+<section class="motn">
+<p class="section-label">Message of the night</p>
+<blockquote><p class="hero-text" data-quote-id="{{.MessageID}}">{{.Text}}</p></blockquote>
+{{template "attribution" .}}
+</section>
+{{- end}}
+
+{{- with .Wall}}
+<section class="wall">
+<p class="section-label">The wall</p>
+<ul class="wall-list">
+{{- range .Quotes}}
+<li class="wall-item">
+<blockquote><p class="quote-text" data-quote-id="{{.MessageID}}">{{.Text}}</p></blockquote>
+{{template "attribution" .}}
+</li>
+{{- end}}
+</ul>
+</section>
+{{- end}}
+
+{{- with .Peak}}
+<section class="peak">
+<p class="section-label">Peak moment</p>
+<p class="moment-when">{{.TimeLabel}} &middot; {{.MessagesPerMinute}} messages a minute</p>
+{{- with .Quote}}
+<blockquote><p class="quote-text" data-quote-id="{{.MessageID}}">{{.Text}}</p></blockquote>
+{{template "attribution" .}}
+{{- end}}
+</section>
+{{- end}}
+
+{{- with .Turn}}
+<section class="turn">
+<p class="section-label">The turn</p>
+<p class="moment-when">{{.TimeLabel}} &middot; {{.MessagesPerMinute}} messages a minute</p>
+{{- with .Quote}}
+<blockquote><p class="quote-text" data-quote-id="{{.MessageID}}">{{.Text}}</p></blockquote>
+{{template "attribution" .}}
+{{- end}}
+</section>
+{{- end}}
+
+{{- with .CameBack}}
+<section class="came-back">
+<p class="section-label">Who came back</p>
+<ul class="people-list">
+{{- range .People}}
+<li><span class="author">{{.Handle}}</span>{{with .Detail}}<span class="detail">{{.}}</span>{{end}}</li>
+{{- end}}
+</ul>
+</section>
+{{- end}}
+
+{{- with .NewVoices}}
+<section class="new-voices">
+<p class="section-label">New voices</p>
+<ul class="people-list">
+{{- range .People}}
+<li><span class="author">{{.Handle}}</span>{{with .Detail}}<span class="detail">{{.}}</span>{{end}}</li>
+{{- end}}
+</ul>
+</section>
+{{- end}}
+
+{{- with .Streaks}}
+<section class="streaks">
+<p class="section-label">Streaks</p>
+<ul class="streak-list">
+{{- range .People}}
+<li><span class="author">{{.Handle}}</span>{{with .Detail}}<span class="detail">{{.}}</span>{{end}}</li>
+{{- end}}
+</ul>
+</section>
+{{- end}}
+
+{{- with .Stats}}
+<section class="stats">
+<p class="section-label">The night in numbers</p>
+<div class="stat-list">
+{{- range .Items}}
+<p class="stat"><span class="stat-value">{{.Value}}</span><br><span class="stat-label">{{.Label}}</span></p>
+{{- end}}
+</div>
+</section>
+{{- end}}
+
+<footer class="footer">
+<p>Every message here is real, quoted exactly as it was sent.</p>
+<p>Afterglow</p>
+</footer>
+
+</main>
+</body>
+</html>
+{{- define "attribution"}}
+<p class="attribution"><span class="author">{{.Author}}</span>{{with .Standing}}<span class="standing">{{.}}</span>{{end}}{{with .TimeLabel}}<span class="quote-time">{{.}}</span>{{end}}</p>
+{{- end}}

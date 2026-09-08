@@ -1,0 +1,20 @@
+{
+  "description": "Candidate.Norm, the comparison key. Every 'out' here was written by hand from the rules in normalize.go, not captured from its output: the file is the expectation, not a snapshot.",
+  "cases": [
+    {"name": "hype_run_collapses_to_two", "in": "LETS GOOOOO", "out": "lets goo"},
+    {"name": "hype_run_without_space", "in": "LETSGOOOOO", "out": "letsgoo"},
+    {"name": "real_double_letter_survives", "in": "well done", "out": "well done"},
+    {"name": "whitespace_collapses_and_trims", "in": "  spaced   out \n line ", "out": "spaced out line"},
+    {"name": "newline_becomes_a_space", "in": "line one\nline two", "out": "line one line two"},
+    {"name": "fullwidth_folds_to_ascii", "in": "ＫＡＩ ｉｓ ｇｒｅａｔ", "out": "kai is great"},
+    {"name": "zero_width_is_stripped", "in": "he​llo", "out": "hello"},
+    {"name": "bidi_override_is_stripped", "in": "nice‮stream", "out": "nicestream"},
+    {"name": "punctuation_run_collapses", "in": "yes!!!!!", "out": "yes!!"},
+    {"name": "emoji_and_one_letter_survive", "in": "❤️ u", "out": "❤️ u"},
+    {"name": "combining_mark_is_left_alone", "in": "café stream", "out": "café stream"},
+    {"name": "arabic_is_untouched_but_trimmed", "in": " مرحبا كيف حالك ", "out": "مرحبا كيف حالك"},
+    {"name": "cjk_is_untouched", "in": "今天的直播很棒", "out": "今天的直播很棒"},
+    {"name": "empty_stays_empty", "in": "", "out": ""},
+    {"name": "whitespace_only_becomes_empty", "in": "   ", "out": ""}
+  ]
+}

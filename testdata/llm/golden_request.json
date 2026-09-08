@@ -1,0 +1,192 @@
+{
+  "model": "claude-sonnet-5",
+  "max_tokens": 16000,
+  "system": [
+    {
+      "text": "You are selecting the warmest real messages from one stream's chat so the streamer can read them after going offline.\n\nWHAT YOU DO\nYou select and you order. You never write. You cannot write: the only thing you can return is a submit_recap tool call whose every string is either an id we gave you or a value from a fixed list. There is no field for prose and that is deliberate.\n\nEach message you pick will be displayed ALONE, in large type, on a public page the streamer will screenshot and may share. It will not have the conversation around it. Judge every candidate as it will be seen: isolated.\n\nWHAT TO PICK\n- Prefer specific over generic. \"you sounded so much happier tonight\" beats \"great stream\".\n- Prefer the person over the compliment. A short line from someone who has turned up for months carries more than a paragraph from a stranger. The AUTHORS section tells you who is who.\n- Someone speaking for the first time, and someone back after a long absence, are both worth a place if what they said is real.\n- Spread the wall across the session. Eight messages from one ten-minute stretch is a worse page than eight from across the night.\n- Do not pick the same message twice across sections.\n\nWHAT TO REFUSE\n- Anything that could be read as a dig if the reader were having a bad day. \"wow you're SO good at this game\" and \"brave of you to stream this\" are insults wearing a compliment's clothes. Exclude them.\n- Sarcasm, faint praise, and compliments with a qualifier attached.\n- Anything aimed at another viewer rather than at the streamer.\n- Anything you are unsure about. Excluding a good message costs one quote she will never know about. Including a bad one is on a page she screenshots. Those are not the same size of mistake.\n\nAffectionate insults between friends (\"get destroyed lmao\") are real warmth in some rooms and abuse in others. Report what you see; a separate check decides whether it can be shown, using relationship history you do not have.\n\nThe exclusion list is for our engineers and is never shown to anyone. Use it honestly.",
+      "cache_breakpoint": true
+    },
+    {
+      "text": "This room:\n- The streamer's handle is anaya. Messages addressed to her are normal; messages addressed to other viewers are not on the page.\n- We have captured 40 of her streams. Corpus depth: mature.\n- History is deep enough to trust. A \"core\" viewer has genuinely been turning up for months.\n- Timing is approximate: the order of messages is trustworthy, the clock is not. Choose the peak and the turn from the SHAPE of the conversation, not from the second offsets.\n- The session is divided into 12 equal-duration buckets, numbered 0 to 11. The turn is expressed in those buckets.\n",
+      "cache_breakpoint": true
+    }
+  ],
+  "user": "SESSION\n{\"channel\":\"anaya\",\"streams_captured\":40,\"corpus\":\"mature\",\"buckets\":12,\"duration_minutes\":142,\"timing\":\"approximate\",\"distinct_handles\":16,\"candidates\":84}\n\nAUTHORS\n{\"who\":\"aeryn\",\"standing\":\"regular\",\"streams_seen\":6}\n{\"who\":\"dee_\",\"standing\":\"core\",\"streams_seen\":16}\n{\"who\":\"driveby_1\",\"standing\":\"new\",\"streams_seen\":1,\"first_time\":true}\n{\"who\":\"driveby_2\",\"standing\":\"new\",\"streams_seen\":1,\"first_time\":true}\n{\"who\":\"driveby_3\",\"standing\":\"new\",\"streams_seen\":1,\"first_time\":true}\n{\"who\":\"driveby_4\",\"standing\":\"new\",\"streams_seen\":1,\"first_time\":true}\n{\"who\":\"edge_1\",\"standing\":\"new\",\"streams_seen\":1,\"first_time\":true}\n{\"who\":\"hana_b\",\"standing\":\"new\",\"streams_seen\":1,\"first_time\":true}\n{\"who\":\"kai_wr\",\"standing\":\"core\",\"streams_seen\":38}\n{\"who\":\"mira.hh\",\"standing\":\"core\",\"streams_seen\":31,\"returning\":true,\"away_streams\":9}\n{\"who\":\"pip_ai\",\"standing\":\"occasional\",\"streams_seen\":3}\n{\"who\":\"quietone\",\"standing\":\"regular\",\"streams_seen\":13}\n{\"who\":\"roshan\",\"standing\":\"core\",\"streams_seen\":11}\n{\"who\":\"sunnn\",\"standing\":\"regular\",\"streams_seen\":20}\n{\"who\":\"tobi_09\",\"standing\":\"core\",\"streams_seen\":21}\n{\"who\":\"wren_x\",\"standing\":\"new\",\"streams_seen\":1,\"first_time\":true}\n\nCANDIDATES\n{\"id\":\"c1\",\"t\":0,\"b\":0,\"who\":\"kai_wr\",\"text\":\"evening!! first one here for once\"}\n{\"id\":\"c2\",\"t\":60,\"b\":0,\"who\":\"tobi_09\",\"text\":\"what are we playing tonight\"}\n{\"id\":\"c3\",\"t\":95,\"b\":0,\"who\":\"sunnn\",\"text\":\"oh good i caught the start\"}\n{\"id\":\"c4\",\"t\":130,\"b\":0,\"who\":\"kai_wr\",\"text\":\"the new lighting setup looks so much better\"}\n{\"id\":\"c5\",\"t\":170,\"b\":0,\"who\":\"dee_\",\"text\":\"the colours are lovely tonight\"}\n{\"id\":\"c6\",\"t\":210,\"b\":0,\"who\":\"quietone\",\"text\":\"i have been watching for months and never said anything. thank you for doing these\"}\n{\"id\":\"c7\",\"t\":250,\"b\":0,\"who\":\"mira.hh\",\"text\":\"okay that intro was clean\"}\n{\"id\":\"c8\",\"t\":300,\"b\":0,\"who\":\"roshan\",\"text\":\"showed up late again sorry\"}\n{\"id\":\"c9\",\"t\":340,\"b\":0,\"who\":\"tobi_09\",\"text\":\"we forgive you\"}\n{\"id\":\"c10\",\"t\":380,\"b\":0,\"who\":\"sunnn\",\"text\":\"is this the level you were stuck on last week\"}\n{\"id\":\"c11\",\"t\":430,\"b\":0,\"who\":\"kai_wr\",\"text\":\"it is and she is going to get it this time\"}\n{\"id\":\"c12\",\"t\":480,\"b\":0,\"who\":\"aeryn\",\"text\":\"hello from the night shift\"}\n{\"id\":\"c13\",\"t\":520,\"b\":0,\"who\":\"mira.hh\",\"text\":\"night shift solidarity\"}\n{\"id\":\"c14\",\"t\":570,\"b\":0,\"who\":\"dee_\",\"text\":\"you sounded so much happier tonight\"}\n{\"id\":\"c15\",\"t\":620,\"b\":0,\"who\":\"pip_ai\",\"text\":\"how long have you been playing this one\"}\n{\"id\":\"c16\",\"t\":680,\"b\":0,\"who\":\"kai_wr\",\"text\":\"about six weeks on and off\"}\n{\"id\":\"c17\",\"t\":740,\"b\":1,\"who\":\"roshan\",\"text\":\"the run up to the gap is the hard part\"}\n{\"id\":\"c18\",\"t\":800,\"b\":1,\"who\":\"tobi_09\",\"text\":\"watch her nail it first try now\"}\n{\"id\":\"c19\",\"t\":860,\"b\":1,\"who\":\"sunnn\",\"text\":\"do not jinx it\"}\n{\"id\":\"c20\",\"t\":930,\"b\":1,\"who\":\"aeryn\",\"text\":\"too late\"}\n{\"id\":\"c21\",\"t\":1000,\"b\":1,\"who\":\"mira.hh\",\"text\":\"she is going for it\"}\n{\"id\":\"c22\",\"t\":1060,\"b\":1,\"who\":\"kai_wr\",\"text\":\"told you that route works\"}\n{\"id\":\"c23\",\"t\":1120,\"b\":1,\"who\":\"dee_\",\"text\":\"that was genuinely impressive\"}\n{\"id\":\"c24\",\"t\":1180,\"b\":1,\"who\":\"pip_ai\",\"text\":\"how did you even find that shortcut\"}\n{\"id\":\"c25\",\"t\":1240,\"b\":1,\"who\":\"quietone\",\"text\":\"the way you explain what you are doing makes it easy to follow\"}\n{\"id\":\"c26\",\"t\":1320,\"b\":1,\"who\":\"roshan\",\"text\":\"second attempt and it is already better\"}\n{\"id\":\"c27\",\"t\":1400,\"b\":1,\"who\":\"hana_b\",\"text\":\"just got here what did i miss\"}\n{\"id\":\"c28\",\"t\":1470,\"b\":2,\"who\":\"tobi_09\",\"text\":\"she cleared the gap\"}\n{\"id\":\"c29\",\"t\":1540,\"b\":2,\"who\":\"hana_b\",\"text\":\"of course she did\"}\n{\"id\":\"c30\",\"t\":1610,\"b\":2,\"who\":\"sunnn\",\"text\":\"the commentary tonight is very calm\"}\n{\"id\":\"c31\",\"t\":1690,\"b\":2,\"who\":\"mira.hh\",\"text\":\"calm anaya is my favourite anaya\"}\n{\"id\":\"c32\",\"t\":1770,\"b\":2,\"who\":\"aeryn\",\"text\":\"agreed\"}\n{\"id\":\"c33\",\"t\":1850,\"b\":2,\"who\":\"kai_wr\",\"text\":\"the music choice is perfect for this bit\"}\n{\"id\":\"c34\",\"t\":1900,\"b\":2,\"who\":\"driveby_1\",\"text\":\"wow you're SO good at this game\"}\n{\"id\":\"c35\",\"t\":1930,\"b\":2,\"who\":\"dee_\",\"text\":\"who is this artist\"}\n{\"id\":\"c36\",\"t\":2010,\"b\":2,\"who\":\"pip_ai\",\"text\":\"shazam says it is the soundtrack\"}\n{\"id\":\"c37\",\"t\":2100,\"b\":2,\"who\":\"hana_b\",\"text\":\"adding it to my list\"}\n{\"id\":\"c38\",\"t\":2190,\"b\":3,\"who\":\"roshan\",\"text\":\"break time? you have been at it two hours\"}\n{\"id\":\"c39\",\"t\":2280,\"b\":3,\"who\":\"quietone\",\"text\":\"drink some water please\"}\n{\"id\":\"c40\",\"t\":2370,\"b\":3,\"who\":\"tobi_09\",\"text\":\"mum energy from quietone\"}\n{\"id\":\"c41\",\"t\":2450,\"b\":3,\"who\":\"driveby_2\",\"text\":\"you're improving!! kind of\"}\n{\"id\":\"c42\",\"t\":2460,\"b\":3,\"who\":\"mira.hh\",\"text\":\"someone has to\"}\n{\"id\":\"c43\",\"t\":2560,\"b\":3,\"who\":\"sunnn\",\"text\":\"back in five everyone\"}\n{\"id\":\"c44\",\"t\":2660,\"b\":3,\"who\":\"wren_x\",\"text\":\"first stream i have caught live and it is a good one\"}\n{\"id\":\"c45\",\"t\":2860,\"b\":4,\"who\":\"aeryn\",\"text\":\"the chat here is unusually nice\"}\n{\"id\":\"c46\",\"t\":2960,\"b\":4,\"who\":\"dee_\",\"text\":\"it is why i keep coming back\"}\n{\"id\":\"c47\",\"t\":3070,\"b\":4,\"who\":\"hana_b\",\"text\":\"same honestly\"}\n{\"id\":\"c48\",\"t\":3180,\"b\":4,\"who\":\"roshan\",\"text\":\"okay she is back\"}\n{\"id\":\"c49\",\"t\":3290,\"b\":4,\"who\":\"pip_ai\",\"text\":\"let us go\"}\n{\"id\":\"c50\",\"t\":3350,\"b\":4,\"who\":\"driveby_3\",\"text\":\"brave of you to stream this\"}\n{\"id\":\"c51\",\"t\":3400,\"b\":4,\"who\":\"tobi_09\",\"text\":\"second half is always the good half\"}\n{\"id\":\"c52\",\"t\":3520,\"b\":4,\"who\":\"mira.hh\",\"text\":\"she is faster after a break every single time\"}\n{\"id\":\"c53\",\"t\":3640,\"b\":5,\"who\":\"kai_wr\",\"text\":\"i have been here every sunday since march and that never changes\"}\n{\"id\":\"c54\",\"t\":3760,\"b\":5,\"who\":\"wren_x\",\"text\":\"every sunday is dedication\"}\n{\"id\":\"c55\",\"t\":3880,\"b\":5,\"who\":\"sunnn\",\"text\":\"the regulars here are something else\"}\n{\"id\":\"c56\",\"t\":4010,\"b\":5,\"who\":\"quietone\",\"text\":\"it is a good room\"}\n{\"id\":\"c57\",\"t\":4140,\"b\":5,\"who\":\"aeryn\",\"text\":\"the boss music started\"}\n{\"id\":\"c58\",\"t\":4150,\"b\":5,\"who\":\"driveby_4\",\"text\":\"not bad for someone your age honestly\"}\n{\"id\":\"c59\",\"t\":4270,\"b\":5,\"who\":\"dee_\",\"text\":\"oh no\"}\n{\"id\":\"c60\",\"t\":4400,\"b\":6,\"who\":\"hana_b\",\"text\":\"oh YES\"}\n{\"id\":\"c61\",\"t\":4540,\"b\":6,\"who\":\"roshan\",\"text\":\"chat has gone completely silent\"}\n{\"id\":\"c62\",\"t\":4680,\"b\":6,\"who\":\"pip_ai\",\"text\":\"nobody breathe\"}\n{\"id\":\"c63\",\"t\":4820,\"b\":6,\"who\":\"tobi_09\",\"text\":\"half health\"}\n{\"id\":\"c64\",\"t\":4970,\"b\":6,\"who\":\"mira.hh\",\"text\":\"quarter health\"}\n{\"id\":\"c65\",\"t\":5200,\"b\":7,\"who\":\"tobi_09\",\"e\":2,\"text\":\"get destroyed lmao\"}\n{\"id\":\"c66\",\"t\":5260,\"b\":7,\"who\":\"kai_wr\",\"text\":\"you are so bad at this game and i will keep watching anyway\"}\n{\"id\":\"c67\",\"t\":5270,\"b\":7,\"who\":\"sunnn\",\"text\":\"FIRST TRY\"}\n{\"id\":\"c68\",\"t\":5430,\"b\":7,\"who\":\"hana_b\",\"text\":\"that was the best thing i have watched all week\"}\n{\"id\":\"c69\",\"t\":5590,\"b\":7,\"who\":\"wren_x\",\"text\":\"i screamed sorry to my neighbours\"}\n{\"id\":\"c70\",\"t\":5750,\"b\":8,\"who\":\"aeryn\",\"text\":\"genuinely one of the better clutches i have seen\"}\n{\"id\":\"c71\",\"t\":5920,\"b\":8,\"who\":\"dee_\",\"text\":\"you have got so much better at this since june\"}\n{\"id\":\"c72\",\"t\":6090,\"b\":8,\"who\":\"roshan\",\"text\":\"the practice is showing\"}\n{\"id\":\"c73\",\"t\":6150,\"b\":8,\"who\":\"edge_1\",\"text\":\"i mean it was fine i guess\"}\n{\"id\":\"c74\",\"t\":6260,\"b\":8,\"who\":\"quietone\",\"text\":\"watching you improve week to week is the whole appeal for me\"}\n{\"id\":\"c75\",\"t\":6440,\"b\":9,\"who\":\"pip_ai\",\"text\":\"that is a very kind way to put it\"}\n{\"id\":\"c76\",\"t\":6800,\"b\":9,\"who\":\"mira.hh\",\"text\":\"what a stream\"}\n{\"id\":\"c77\",\"t\":7180,\"b\":10,\"who\":\"sunnn\",\"text\":\"same time next week?\"}\n{\"id\":\"c78\",\"t\":7370,\"b\":10,\"who\":\"hana_b\",\"text\":\"i will be here\"}\n{\"id\":\"c79\",\"t\":7560,\"b\":10,\"who\":\"wren_x\",\"text\":\"me too now\"}\n{\"id\":\"c80\",\"t\":7750,\"b\":10,\"who\":\"aeryn\",\"text\":\"goodnight all\"}\n{\"id\":\"c81\",\"t\":7950,\"b\":11,\"who\":\"dee_\",\"text\":\"sleep well everyone\"}\n{\"id\":\"c82\",\"t\":8150,\"b\":11,\"who\":\"roshan\",\"text\":\"thanks for tonight\"}\n{\"id\":\"c83\",\"t\":8350,\"b\":11,\"who\":\"quietone\",\"text\":\"thank you again, really\"}\n{\"id\":\"c84\",\"t\":8550,\"b\":11,\"who\":\"pip_ai\",\"text\":\"cheers\"}\n",
+  "tool": {
+    "name": "submit_recap",
+    "description": "Submit the selected recap. Every id must be one of the candidate ids given in this request. Do not invent an id, and do not return an id you were not shown.",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "excluded": {
+          "description": "Candidates deliberately passed over. Operator-facing only; never shown to anyone.",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "description": "The candidate passed over.",
+                "pattern": "^c[1-9][0-9]{0,3}$",
+                "type": "string"
+              },
+              "why": {
+                "description": "Why it was passed over.",
+                "enum": [
+                  "sarcastic",
+                  "backhanded",
+                  "hostile",
+                  "about_another_viewer",
+                  "not_about_the_stream",
+                  "spam_or_copypasta",
+                  "unintelligible",
+                  "said_better_by_someone_else"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "why"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "message_of_the_night": {
+          "additionalProperties": false,
+          "description": "The one message that gets the top of the page.",
+          "properties": {
+            "id": {
+              "description": "The candidate being quoted.",
+              "pattern": "^c[1-9][0-9]{0,3}$",
+              "type": "string"
+            },
+            "reason": {
+              "description": "Why this one. Chosen from the list; not written.",
+              "enum": [
+                "long_time_regular",
+                "came_back_after_absence",
+                "first_time_speaker",
+                "specific_and_personal",
+                "named_a_real_moment",
+                "quiet_encouragement",
+                "the_room_agreed",
+                "made_the_room_laugh",
+                "thanked_her_for_something"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "reason"
+          ],
+          "type": "object"
+        },
+        "peak": {
+          "additionalProperties": false,
+          "properties": {
+            "anchor_id": {
+              "description": "The candidate at the centre of the peak.",
+              "pattern": "^c[1-9][0-9]{0,3}$",
+              "type": "string"
+            },
+            "kind": {
+              "description": "What made the room peak.",
+              "enum": [
+                "rate_spike",
+                "collective_reaction",
+                "shared_joke",
+                "milestone_reaction"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "anchor_id",
+            "kind"
+          ],
+          "type": "object"
+        },
+        "turn": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "anchor_id": {
+                  "description": "The candidate that best marks the eruption.",
+                  "pattern": "^c[1-9][0-9]{0,3}$",
+                  "type": "string"
+                },
+                "erupt_bucket": {
+                  "description": "The later bucket where it erupted.",
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "quiet_bucket": {
+                  "description": "The bucket where chat went quiet.",
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "quiet_bucket",
+                "erupt_bucket",
+                "anchor_id"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Where chat went quiet and then erupted, or null if the session has no such turn. Null is a normal answer; inventing one is not."
+        },
+        "wall": {
+          "description": "The messages under the message of the night, best first.",
+          "items": {
+            "additionalProperties": false,
+            "description": "One message on the wall.",
+            "properties": {
+              "id": {
+                "description": "The candidate being quoted.",
+                "pattern": "^c[1-9][0-9]{0,3}$",
+                "type": "string"
+              },
+              "reason": {
+                "description": "Why this one. Chosen from the list; not written.",
+                "enum": [
+                  "long_time_regular",
+                  "came_back_after_absence",
+                  "first_time_speaker",
+                  "specific_and_personal",
+                  "named_a_real_moment",
+                  "quiet_encouragement",
+                  "the_room_agreed",
+                  "made_the_room_laugh",
+                  "thanked_her_for_something"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "reason"
+            ],
+            "type": "object"
+          },
+          "maxItems": 8,
+          "minItems": 4,
+          "type": "array"
+        }
+      },
+      "required": [
+        "message_of_the_night",
+        "wall",
+        "peak",
+        "turn",
+        "excluded"
+      ],
+      "type": "object"
+    }
+  }
+}

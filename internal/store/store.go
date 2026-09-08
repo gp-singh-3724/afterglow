@@ -45,6 +45,11 @@ var (
 	// ErrSessionNotOpen means an operation that is only legal on an open
 	// session was attempted on a closed one.
 	ErrSessionNotOpen = errors.New("store: session is not open")
+
+	// ErrQuoteYanked means a regenerated recap tried to quote a message that
+	// had already been yanked from it. A yank is a removal someone asked for,
+	// so it survives regeneration rather than being overwritten by it.
+	ErrQuoteYanked = errors.New("store: message was yanked from this recap")
 )
 
 // Open connects to Postgres and verifies the connection.

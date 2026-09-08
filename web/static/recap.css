@@ -1,0 +1,163 @@
+/* The recap page's whole stylesheet. It is inlined into <head> by the Go side,
+   which also prepends the custom properties generated from web.LightPalette and
+   web.DarkPalette -- the colours live in Go so a unit test can compute their
+   contrast ratios, and generating the variables from them is what stops the two
+   drifting apart.
+
+   Every rule here serves one acceptance criterion: the page has to survive
+   being screenshotted and reposted at thumbnail size. That means one column,
+   large type, system fonts (a screenshot must not race a webfont fetch), no
+   images, and one paint. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--bg); }
+
+body {
+  margin: 0;
+  padding: 44px 20px 40px;
+  background: var(--bg);
+  color: var(--fg);
+  /* System stack only. A remote font would mean a second request, a flash of
+     unstyled text, and a screenshot that can catch the page mid-swap. */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+               "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+
+.page { max-width: 720px; margin: 0 auto; }
+
+section { margin: 0 0 40px; }
+
+.section-label {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* --- masthead ------------------------------------------------------------ */
+
+.masthead { margin: 0 0 36px; }
+
+.wordmark {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.channel {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.date { margin: 4px 0 0; font-size: 17px; color: var(--muted); }
+
+/* --- message of the night ------------------------------------------------ */
+
+.motn { margin-bottom: 48px; }
+
+.motn blockquote { margin: 0; }
+
+.hero-text {
+  margin: 0;
+  /* The one number the whole page is built around: big enough to read in a
+     shrunken timeline screenshot, small enough that a long message still fits
+     above the fold. */
+  font-size: clamp(28px, 6vw, 44px);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  /* pre-wrap, because the quote is byte-for-byte what the viewer typed and
+     that includes their spacing. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* --- the wall and every other quote ------------------------------------------------------------ */
+
+.wall-list { margin: 0; padding: 0; list-style: none; }
+
+.wall-item {
+  padding: 18px 0;
+  border-top: 1px solid var(--rule);
+}
+.wall-item:first-child { border-top: 0; padding-top: 0; }
+
+.quote-text {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* --- attribution --------------------------------------------------------- */
+
+.attribution {
+  margin: 12px 0 0;
+  font-size: 16px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.author { font-weight: 700; color: var(--fg); }
+.standing::before { content: " \00b7 "; }
+.quote-time::before { content: " \00b7 "; }
+
+/* --- moments, people, streaks -------------------------------------------- */
+
+.moment-when { margin: 0 0 10px; font-size: 20px; font-weight: 600; }
+
+.people-list, .streak-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.people-list li, .streak-list li {
+  padding: 8px 0;
+  font-size: 18px;
+  border-top: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+.people-list li:first-child, .streak-list li:first-child { border-top: 0; }
+
+.detail { color: var(--muted); }
+.detail::before { content: " \2014 "; }
+
+/* --- stats --------------------------------------------------------------- */
+
+.stat-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 40px;
+  margin: 0;
+  padding: 0;
+}
+
+.stat { margin: 0; }
+.stat-value { font-size: 28px; font-weight: 700; line-height: 1.1; }
+.stat-label { font-size: 15px; color: var(--muted); }
+
+/* --- footer -------------------------------------------------------------- */
+
+.footer {
+  margin: 48px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.footer p { margin: 0 0 4px; }

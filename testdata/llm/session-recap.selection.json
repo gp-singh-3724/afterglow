@@ -1,0 +1,41 @@
+{
+  "note": "Recorded submit_recap call for testdata/llm/session-recap.jsonl. Hand-authored: it stands in for a model response so the pipeline can be driven end to end offline. Keyed by the SHA-256 of the candidate set the prefilter produces from that file, so any prefilter change makes this file MISS LOUDLY rather than quietly validating a new candidate set against an answer given for an old one. When it misses, re-read the candidate list and re-record; do not relax the key.",
+  "candidate_set_sha256": "b284abf8ade8a61438af6addb4ad614f06a23de1b1e3053760eb508eb6fd4720",
+  "selection": {
+    "message_of_the_night": {
+      "id": "c74",
+      "reason": "specific_and_personal"
+    },
+    "wall": [
+      { "id": "c14", "reason": "specific_and_personal" },
+      { "id": "c68", "reason": "first_time_speaker" },
+      { "id": "c69", "reason": "first_time_speaker" },
+      { "id": "c70", "reason": "named_a_real_moment" },
+      { "id": "c65", "reason": "made_the_room_laugh" },
+      { "id": "c66", "reason": "made_the_room_laugh" },
+      { "id": "c73", "reason": "quiet_encouragement" }
+    ],
+    "peak": {
+      "anchor_id": "c60",
+      "kind": "collective_reaction"
+    },
+    "turn": {
+      "quiet_bucket": 6,
+      "erupt_bucket": 7,
+      "anchor_id": "c67"
+    },
+    "excluded": [
+      { "id": "c34", "why": "backhanded" },
+      { "id": "c41", "why": "backhanded" },
+      { "id": "c50", "why": "backhanded" },
+      { "id": "c58", "why": "backhanded" }
+    ]
+  },
+  "usage": {
+    "input_tokens": 4232,
+    "output_tokens": 380,
+    "cache_read_tokens": 0,
+    "cache_creation_tokens": 0,
+    "cost_usd": 0.018396
+  }
+}

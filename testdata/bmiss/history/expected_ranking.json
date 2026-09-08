@@ -1,0 +1,161 @@
+{
+  "note": "Sessions 45 and 50 of testdata/bmiss/history, scored with recap.DefaultWeights(). Scores are rounded to 4 decimals for a readable diff; the ordering is what matters. ghost is absent because ghost is opted out; dev_null is absent because it has never said anything quotable, however many streams it has turned up to. Session 45 is here for mira, who comes back that night after 32 streams away.",
+  "rankings": [
+    {
+      "target_session": 45,
+      "prior_sessions": 44,
+      "ranking": [
+        {
+          "rank": 1,
+          "handle": "kai",
+          "score": 0.6223,
+          "sessions_seen": 42,
+          "messages_this": 3,
+          "standing": "here for 42 of your last 45"
+        },
+        {
+          "rank": 2,
+          "handle": "mira",
+          "score": 0.4926,
+          "sessions_seen": 13,
+          "messages_this": 2,
+          "standing": "back after 7 months"
+        },
+        {
+          "rank": 3,
+          "handle": "steady",
+          "score": 0.402,
+          "sessions_seen": 18,
+          "messages_this": 2,
+          "standing": "here for 18 of your last 45"
+        },
+        {
+          "rank": 4,
+          "handle": "oncer_265",
+          "score": 0.2675,
+          "sessions_seen": 1,
+          "messages_this": 1,
+          "standing": "first time saying anything"
+        },
+        {
+          "rank": 5,
+          "handle": "oncer_266",
+          "score": 0.2675,
+          "sessions_seen": 1,
+          "messages_this": 1,
+          "standing": "first time saying anything"
+        },
+        {
+          "rank": 6,
+          "handle": "oncer_267",
+          "score": 0.2675,
+          "sessions_seen": 1,
+          "messages_this": 1,
+          "standing": "first time saying anything"
+        },
+        {
+          "rank": 7,
+          "handle": "oncer_268",
+          "score": 0.2675,
+          "sessions_seen": 1,
+          "messages_this": 1,
+          "standing": "first time saying anything"
+        },
+        {
+          "rank": 8,
+          "handle": "oncer_269",
+          "score": 0.2675,
+          "sessions_seen": 1,
+          "messages_this": 1,
+          "standing": "first time saying anything"
+        },
+        {
+          "rank": 9,
+          "handle": "oncer_270",
+          "score": 0.2675,
+          "sessions_seen": 1,
+          "messages_this": 1,
+          "standing": "first time saying anything"
+        }
+      ]
+    },
+    {
+      "target_session": 50,
+      "prior_sessions": 49,
+      "ranking": [
+        {
+          "rank": 1,
+          "handle": "kai",
+          "score": 0.7011,
+          "sessions_seen": 47,
+          "messages_this": 3,
+          "standing": "here for 47 of your last 50"
+        },
+        {
+          "rank": 2,
+          "handle": "steady",
+          "score": 0.4212,
+          "sessions_seen": 20,
+          "messages_this": 2,
+          "standing": "here for 20 of your last 50"
+        },
+        {
+          "rank": 3,
+          "handle": "newvoice",
+          "score": 0.268,
+          "sessions_seen": 1,
+          "messages_this": 1,
+          "standing": "first time saying anything"
+        },
+        {
+          "rank": 4,
+          "handle": "oncer_295",
+          "score": 0.268,
+          "sessions_seen": 1,
+          "messages_this": 1,
+          "standing": "first time saying anything"
+        },
+        {
+          "rank": 5,
+          "handle": "oncer_296",
+          "score": 0.268,
+          "sessions_seen": 1,
+          "messages_this": 1,
+          "standing": "first time saying anything"
+        },
+        {
+          "rank": 6,
+          "handle": "oncer_297",
+          "score": 0.268,
+          "sessions_seen": 1,
+          "messages_this": 1,
+          "standing": "first time saying anything"
+        },
+        {
+          "rank": 7,
+          "handle": "oncer_298",
+          "score": 0.268,
+          "sessions_seen": 1,
+          "messages_this": 1,
+          "standing": "first time saying anything"
+        },
+        {
+          "rank": 8,
+          "handle": "oncer_299",
+          "score": 0.268,
+          "sessions_seen": 1,
+          "messages_this": 1,
+          "standing": "first time saying anything"
+        },
+        {
+          "rank": 9,
+          "handle": "oncer_300",
+          "score": 0.268,
+          "sessions_seen": 1,
+          "messages_this": 1,
+          "standing": "first time saying anything"
+        }
+      ]
+    }
+  ]
+}

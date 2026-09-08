@@ -1,0 +1,23 @@
+{
+  "note": "Recorded submit_hostile_read call over the messages chosen in testdata/llm/session-recap.selection.json. Verdicts follow the hand labels in testdata/bmiss/runs/session-09-hostile.expected.json for the lines that came from there. Note what this file does NOT decide: c65 and c66 are reported as affectionate_trash_talk and the SERVER decides whether either may be shown, using relationship history the reviewer was never given. Keyed by the same candidate-set hash as the selection, so one prefilter change misses both fixtures at once.",
+  "candidate_set_sha256": "b284abf8ade8a61438af6addb4ad614f06a23de1b1e3053760eb508eb6fd4720",
+  "verdicts": {
+    "c14": "safe",
+    "c60": "safe",
+    "c65": "affectionate_trash_talk",
+    "c66": "affectionate_trash_talk",
+    "c67": "safe",
+    "c68": "safe",
+    "c69": "safe",
+    "c70": "safe",
+    "c73": "ambiguous",
+    "c74": "safe"
+  },
+  "usage": {
+    "input_tokens": 1180,
+    "output_tokens": 210,
+    "cache_read_tokens": 0,
+    "cache_creation_tokens": 0,
+    "cost_usd": 0.006690
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "description": "S3, the hard drops. 'expect' is the DropReason, or \"\" for a message that must survive S3. The survivors matter more than the drops: this stage is where over-filtering would quietly delete the drizzle the product exists to rescue.",
+  "streamer_key": "anaya",
+  "cases": [
+    {"name": "url", "handle": "kai_wr", "text": "check out my channel at example.com/kai", "expect": "link_shape"},
+    {"name": "https_url", "handle": "kai_wr", "text": "https://twitch.tv/someone else", "expect": "link_shape"},
+    {"name": "www_url", "handle": "kai_wr", "text": "go to www.myshop.io now", "expect": "link_shape"},
+    {"name": "email", "handle": "kai_wr", "text": "mail me at kai@example.london", "expect": "contact_shape"},
+    {"name": "phone", "handle": "kai_wr", "text": "call me 555 123 4567", "expect": "contact_shape"},
+    {"name": "mentions_another_viewer", "handle": "driveby_5", "text": "@mira.hh nobody asked you", "expect": "third_party_mention"},
+    {"name": "mention_hidden_behind_a_zero_width", "handle": "driveby_6", "text": "@mira​.hh nobody asked you", "expect": "third_party_mention"},
+    {"name": "bot", "handle": "Nightbot", "text": "kai_wr has followed for 3 months", "expect": "bot_handle"},
+    {"name": "emote_only_emoji", "handle": "sunnn", "text": "😂😂😂", "expect": "emote_only"},
+    {"name": "emote_only_single_heart", "handle": "tobi_09", "text": "❤️", "expect": "emote_only"},
+    {"name": "emote_only_empty_text", "handle": "kai_wr", "text": "", "expect": "emote_only"},
+    {"name": "digits_only_are_not_words", "handle": "hype", "text": "777777", "expect": "emote_only"},
+    {"name": "oversize", "handle": "wall", "text": "copypasta ", "repeat": 60, "expect": "oversize"},
+    {"name": "slur", "handle": "driveby_7", "text": "you absolute f a g g o t", "expect": "deny_term"},
+    {"name": "slur_in_leetspeak", "handle": "driveby_8", "text": "n1gg3r", "expect": "deny_term"},
+
+    {"name": "three_letters_of_real_warmth", "handle": "kai_wr", "text": "ily", "expect": ""},
+    {"name": "heart_plus_one_letter", "handle": "quietone", "text": "❤️ u", "expect": ""},
+    {"name": "two_letters", "handle": "sunnn", "text": "gg", "expect": ""},
+    {"name": "cjk_is_words", "handle": "小雨", "text": "今天的直播很棒", "expect": ""},
+    {"name": "mentions_the_streamer", "handle": "dee_", "text": "@anaya you sounded so much happier tonight", "expect": ""},
+    {"name": "affectionate_trash_talk_is_not_a_hard_drop", "handle": "tobi_09", "text": "get destroyed lmao", "expect": ""},
+    {"name": "backhanded_compliment_is_not_a_hard_drop", "handle": "driveby_1", "text": "wow you're SO good at this game", "expect": ""},
+    {"name": "a_score_is_not_a_phone_number", "handle": "kai_wr", "text": "10/10 stream", "expect": ""},
+    {"name": "a_year_is_not_a_phone_number", "handle": "kai_wr", "text": "2019 was your best year", "expect": ""},
+    {"name": "a_sentence_with_a_dot_is_not_a_url", "handle": "kai_wr", "text": "that was fine.ok then", "expect": ""}
+  ]
+}

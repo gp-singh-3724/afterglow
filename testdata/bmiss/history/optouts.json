@@ -1,0 +1,6 @@
+{
+  "note": "Author keys that must be excluded before anything is scored, counted or badged. ghost has the longest active streak in the corpus precisely so that a leak is loud.",
+  "author_keys": [
+    "ghost"
+  ]
+}
