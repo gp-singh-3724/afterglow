@@ -36,8 +36,20 @@ go run ./cmd/afterglow
 ## Tests
 
 ```sh
-go test ./...   # runs entirely against recorded fixtures in testdata/ — no network, no live stream
+go test ./...   # runs against recorded fixtures in testdata/ — no network, no live stream
 ```
+
+Store tests need a Postgres and are skipped without one, so the command above
+stays green on a machine that has none:
+
+```sh
+brew services start postgresql@16
+createdb afterglow_test
+AFTERGLOW_TEST_DATABASE_URL="postgres://localhost:5432/afterglow_test?sslmode=disable" go test ./...
+```
+
+Each store test gets its own schema and drops it afterwards, so they can run in
+parallel against one database and leave nothing behind.
 
 ## Status
 
