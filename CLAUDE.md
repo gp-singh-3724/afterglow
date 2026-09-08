@@ -11,7 +11,18 @@ Read it before planning any feature — it records what was deliberately rejecte
 and why, which is as important as what's in scope.
 
 **One-line scope:** ingest chat → detect stream end → one batched LLM call over
-the full log → ranked recap → public page + OG image + email.
+the full log → ranked recap → page + OG image + delivery.
+
+**Who this is for, first:** one specific streamer who broadcasts **only on
+Bmiss** — a mobile-only app with no public API and no web player. Afterglow is a
+gift for her before it is a product. Twitch and YouTube stay in scope behind the
+same `ChatSource` interface, but when the two goals conflict, the gift wins.
+
+**The scheduling consequence:** Bmiss chat is capture-or-lose-it and exposes no
+relationship metadata, so the only signals that matter (who returns, who is a
+regular, who is new) accrue purely by observing the same handles across many
+streams. **Capture ships before anything else, even crude.** Every stream that
+goes by uncaptured is permanently lost data the recap can never recover.
 
 ### Stack
 
@@ -20,6 +31,7 @@ the full log → ranked recap → public page + OG image + email.
 | Language | Go 1.26 |
 | Database | Postgres |
 | Frontend | Go `html/template`, server-rendered. No JS build step. |
+| Bmiss capture | Kotlin Android accessibility service, run in an Android emulator on the M1 as an ordinary viewer |
 | Deploy | Single Docker container, Fly.io, US-east |
 | LLM | Claude (`claude-sonnet-5` for recap generation; see `/claude-api` skill before touching model IDs or pricing) |
 
@@ -28,7 +40,12 @@ the full log → ranked recap → public page + OG image + email.
 - **Never write to a stream's chat.** Not a message, not an emote, ever. Reading only.
 - **Never generate, paraphrase, or embellish a viewer's words.** The model selects and ranks; it does not author. A recap containing an invented compliment is a product-destroying bug, not a cosmetic one.
 - **Never surface hate to the streamer** — not even as a filtered/collapsed count.
-- **No live overlay, no on-stream display, no mobile app.** Out of scope. See PROJECT.md §3.
+- **No live overlay, no on-stream display.** Out of scope. See PROJECT.md §3.
+  (The Bmiss capture app is an on-device *reader*, not a streamer-facing app —
+  it is the exception that proves the rule.)
+- **Nothing is installed on her phone and nothing about her account changes.**
+  Capture runs on our machine, signed in as an ordinary viewer. The gift stays a
+  surprise.
 - **The recap page must stay screenshot-legible.** Distribution depends on it.
 
 ---
@@ -124,15 +141,17 @@ Pick the row that matches what's being built:
 # Architecture
 
 ```
-                 ┌──────────────────────────────┐
-                 │  ChatSource (interface)      │
-                 ├──────────────────────────────┤
-   Twitch IRC ──▶│ twitch/  persistent socket,  │
-   (live only)   │          goroutine/channel   │
-                 │                              │
-  YouTube API ──▶│ youtube/ commentThreads.list │
-  (VOD, later)   │          API key, polled     │
-                 └───────────────┬──────────────┘
+   Bmiss (no API)      ┌──────────────────────────────┐
+   Android emulator    │  ChatSource (interface)      │
+   + accessibility ───▶├──────────────────────────────┤
+   service → JSONL     │ bmiss/   ingest captured     │
+                       │          JSONL, dedupe       │
+        Twitch IRC ───▶│ twitch/  persistent socket,  │
+        (live only)    │          goroutine/channel   │
+                       │                              │
+       YouTube API ───▶│ youtube/ commentThreads.list │
+       (VOD)           │          API key, polled     │
+                       └───────────────┬──────────────┘
                                  │ normalised Message
                                  ▼
                  ┌──────────────────────────────┐
@@ -193,8 +212,9 @@ a cache. If a design starts to need those at 50 channels, the design is wrong.
 
 ```
 cmd/afterglow/      entrypoint
+capture/            Kotlin Android accessibility-service app (separate module)
 internal/
-  ingest/           ChatSource interface + twitch/, youtube/
+  ingest/           ChatSource interface + bmiss/, twitch/, youtube/
   recap/            prefilter, scoring, LLM call, hostile-read
   store/            Postgres access
   web/              handlers, templates, OG image

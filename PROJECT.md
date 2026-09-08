@@ -2,6 +2,10 @@
 
 > The warmth a stream leaves behind, after the stream is over.
 
+**Built first as a gift for one person, who streams only on Bmiss.** Twitch and
+YouTube are kept in scope behind the same interface, for where it could go
+afterwards. When the gift and the product disagree, the gift wins.
+
 *(Working name. "Cheer" was rejected — on Twitch it already means donating Bits.)*
 
 ---
@@ -66,22 +70,50 @@ The signal that matters is *who is saying it and what they've invested*:
 That data is available from both platforms' APIs and, as far as we can tell,
 nobody is using it for this. It is the defensible part of the product.
 
-## 5. Sources — two very different shapes
+## 5. Sources — three very different shapes
 
-| | Twitch | YouTube |
-|---|---|---|
-| Data | Live IRC chat | VOD comment section |
-| Auth | Anonymous read, no OAuth | **API key only, no OAuth** |
-| Cost | Free | ~1 quota unit / call, 100 comments per call, 10k units/day default |
-| Capture | **Must be connected live** — miss it and it's gone forever | Fetch any time after publish |
-| Timing | Recap fires at stream end | Recap ~24h later as comments accumulate |
-| Signup needed? | Yes (must register the channel to watch it) | **No — any public channel** |
+| | Bmiss | Twitch | YouTube |
+|---|---|---|---|
+| Data | Live chat, mobile app only | Live IRC chat | VOD comment section |
+| API | **None. No public API, no web player.** | Anonymous read, no OAuth | API key only, no OAuth |
+| Capture | Android accessibility service reading chat text nodes, in an emulator | Must be connected live | Fetch any time after publish |
+| Relationship data | **None available** — must be derived by observing the same handles across many streams | Follow age, sub tenure, mod/VIP from Helix | Channel membership, comment history |
+| Timing | Live only, capture-or-lose-it | Recap at stream end | Recap ~24h later |
+| Signup needed? | No — capture runs on our machine as a viewer | Yes | No, any public channel |
 
-YouTube *live chat* (`liveChatMessages.list`) is deliberately out of scope: it
-needs per-streamer OAuth, is polled, is quota-hungry, and is not reliably
-retrievable once the stream ends. VOD comments are the better source anyway —
-someone who writes a comment after watching is more considered than someone
-firing a message into a fast live chat.
+### Bmiss: the primary target, and the hardest one
+
+Afterglow exists first as a gift for one person who streams **only on Bmiss** — a
+small mobile-only live-streaming app (Beishijie Technology Limited, Hong Kong;
+~17k downloads; Android and iOS). Verified September 2026:
+
+- No public API and no developer platform.
+- No web player. `bmiss.live` is a static landing page on Tencent Cloud
+  Singapore; `web.bmiss.live` serves only in-app mini-programs.
+- Their privacy policy **does** grant access, deletion and data portability
+  ("structured, commonly used, and machine-readable format"), and
+  `contact@bmiss.com` has live MX records despite the domain serving no website.
+  A data-portability request by the streamer herself is therefore a real,
+  legitimate route and should be filed in parallel with any engineering.
+
+**Capture design.** The emulator runs on our machine, signed in as an ordinary
+viewer of her stream. Nothing is installed on her phone and nothing about her
+account changes — the gift stays a surprise. An Android accessibility service
+reads the chat view's text nodes directly, which beats OCR (mangles handles) and
+beats traffic interception (cert pinning, breaks on every app update, weeks of
+work). Interception stays the fallback if on-screen text proves insufficient.
+
+**The constraint that drives the schedule.** Bmiss exposes no follower age, no
+subscriber tenure, no mod status — none of the relationship signals §4 depends
+on. They can only be *accrued by observation*: who appears across many of her
+streams, who returns after a gap, who has never spoken before. Combined with
+chat being capture-or-lose-it, this means **capture must start before the rest
+of the pipeline is built.** A crude dump of handle + text + timestamp running
+tonight is worth more than a week of pipeline work, because it is the only part
+that cannot be done retroactively.
+
+Twitch and YouTube remain in scope behind the same `ChatSource` interface. They
+are where the product could go if it works; Bmiss is who it is for.
 
 ### The consequence that matters most
 
